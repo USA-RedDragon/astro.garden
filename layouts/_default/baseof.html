@@ -12,7 +12,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{{ .Permalink }}" />
     {{ $title := printf "%s | %s" (or .Title .Site.Title) .Site.Title }}
-    {{ $path := .Params.og_image | default "social-media-banner.png" }}
+    {{ $path := .Params.og_image | default "gallery/generated/social/contact-sheet.jpg" }}
     {{ $size := images.Config (printf "static/%s" $path) }}
     {{ $image := urls.JoinPath site.Params.socialImageBaseURL $path }}
     {{ if hasPrefix $path "gallery/generated/" }}
