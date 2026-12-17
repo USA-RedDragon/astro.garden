@@ -19,4 +19,4 @@ mv ./static/gallery/generated/data.json data/data.json
 # We have a clean gallery directory
 python generate.py
 
-hugo --gc --minify
+HUGO_PARAMS_GALLERYVERSION="$GALLERY_VERSION" hugo --gc --minify
