@@ -11,24 +11,28 @@
     <meta name="author" content="Jacob McSwain" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{{ .Permalink }}" />
-    <meta property="og:title" content="{{ or .Title .Site.Title }} | {{ .Site.Title }}" />
-    <meta property="og:description" content="{{ with .Description }}{{ printf . | safeHTML }}{{ end }}" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:logo" content="{{ .Site.BaseURL }}png/logo.png" />
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="{{ .Permalink }}" />
-    <meta property="twitter:title" content="{{ or .Title .Site.Title }} | {{ .Site.Title }}" />
-
-    {{ $base := .Site.BaseURL}}
-
-    {{ $image := .Params.og_image | default "social-media-banner.png" }}
-    {{ if hasPrefix $image "gallery/generated/" }}
+    {{ $title := printf "%s | %s" (or .Title .Site.Title) .Site.Title }}
+    {{ $path := .Params.og_image | default "social-media-banner.png" }}
+    {{ $size := images.Config (printf "static/%s" $path) }}
+    {{ $image := absURL $path }}
+    {{ if hasPrefix $path "gallery/generated/" }}
       {{ $image = printf "%s?v=%v" $image site.Params.galleryversion }}
     {{ end }}
-    {{ with $image -}}
-    <meta property="og:image" content="{{ $base }}{{ . }}" />
-    <meta property="twitter:image" content="{{ $base }}{{ . }}" />
-    {{- end }}
+    <meta property="og:title" content="{{ $title }}" />
+    <meta property="og:image" content="{{ $image }}" />
+    <meta property="og:image:type" content="{{ if eq (path.Ext $path) ".jpg" }}image/jpeg{{ else }}image/png{{ end }}" />
+    <meta property="og:image:width" content="{{ $size.Width }}" />
+    <meta property="og:image:height" content="{{ $size.Height }}" />
+    <meta property="og:image:alt" content="{{ $title }}" />
+    <meta property="og:description" content="{{ .Description }}" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:logo" content="{{ .Site.BaseURL }}png/logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="{{ .Permalink }}" />
+    <meta name="twitter:title" content="{{ $title }}" />
+    <meta name="twitter:description" content="{{ .Description }}" />
+    <meta name="twitter:image" content="{{ $image }}" />
+    <meta name="twitter:image:alt" content="{{ $title }}" />
 
     <!-- Favicons -->
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
