@@ -2,10 +2,10 @@
 <browserconfig>
     <msapplication>
         <tile>
-            <square70x70logo src="/favicon/mstile-70x70.png?v=309a9"/>
-            <square150x150logo src="/favicon/mstile-150x150.png?v=309a9"/>
-            <square310x310logo src="/favicon/mstile-310x310.png?v=309a9"/>
-            <wide310x150logo src="/favicon/mstile-310x150.png?v=309a9"/>
+            <square70x70logo src="/favicon/mstile-70x70.png?v=09b40c63"/>
+            <square150x150logo src="/favicon/mstile-150x150.png?v=09b40c63"/>
+            <square310x310logo src="/favicon/mstile-310x310.png?v=09b40c63"/>
+            <wide310x150logo src="/favicon/mstile-310x150.png?v=09b40c63"/>
             <TileColor>#101010</TileColor>
         </tile>
     </msapplication>

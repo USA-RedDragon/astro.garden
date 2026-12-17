@@ -26,7 +26,8 @@
     <meta property="og:image:alt" content="{{ $title }}" />
     <meta property="og:description" content="{{ .Description }}" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:logo" content="{{ .Site.BaseURL }}png/logo.png" />
+    {{ $iconBase := urls.JoinPath site.Params.socialImageBaseURL "favicon" }}
+    <meta property="og:logo" content="{{ $iconBase }}/android-chrome-256x256.png?v=09b40c63" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="{{ .Permalink }}" />
     <meta name="twitter:title" content="{{ $title }}" />
@@ -35,17 +36,17 @@
     <meta name="twitter:image:alt" content="{{ $title }}" />
 
     <!-- Favicons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon/android-chrome-192x192.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
-    <link rel="manifest" href="/favicon/site.webmanifest">
-    <link rel="mask-icon" href="/favicon/safari-pinned-tab.svg" color="#5bbad5">
-    <link rel="shortcut icon" href="/favicon/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ $iconBase }}/apple-touch-icon.png?v=09b40c63">
+    <link rel="shortcut icon" href="{{ $iconBase }}/favicon.ico?v=09b40c63">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ $iconBase }}/favicon-16x16.png?v=09b40c63">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ $iconBase }}/favicon-32x32.png?v=09b40c63">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="{{ $iconBase }}/favicon.svg?v=09b40c63">
+    <link rel="manifest" href="/favicon/site.webmanifest?v=09b40c63">
+    <link rel="mask-icon" href="{{ $iconBase }}/safari-pinned-tab.svg?v=09b40c63" color="#384a5d">
     <meta name="apple-mobile-web-app-title" content="Astro Garden">
     <meta name="application-name" content="Astro Garden">
     <meta name="msapplication-TileColor" content="#101010">
-    <meta name="msapplication-TileImage" content="/favicon//mstile-144x144.png">
+    <meta name="msapplication-TileImage" content="/favicon/mstile-144x144.png?v=09b40c63">
     <meta name="theme-color" content="#101010">
 
     {{ with resources.Get "css/app.css" }}
