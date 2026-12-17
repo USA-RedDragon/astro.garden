@@ -3,6 +3,9 @@ locale = 'en-us'
 title = 'Astro Garden'
 disableKinds = ['taxonomy', 'term']
 
+[params]
+socialImageBaseURL = 'https://d28kq9d8ikm1ly.cloudfront.net/'
+
 [markup.goldmark.renderer]
 hardWraps = true
 

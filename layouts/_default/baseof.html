@@ -14,7 +14,7 @@
     {{ $title := printf "%s | %s" (or .Title .Site.Title) .Site.Title }}
     {{ $path := .Params.og_image | default "social-media-banner.png" }}
     {{ $size := images.Config (printf "static/%s" $path) }}
-    {{ $image := absURL $path }}
+    {{ $image := urls.JoinPath site.Params.socialImageBaseURL $path }}
     {{ if hasPrefix $path "gallery/generated/" }}
       {{ $image = printf "%s?v=%v" $image site.Params.galleryversion }}
     {{ end }}
