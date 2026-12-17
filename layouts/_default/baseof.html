@@ -21,7 +21,11 @@
 
     {{ $base := .Site.BaseURL}}
 
-    {{ with (or .Params.og_image "social-media-banner.png") -}}
+    {{ $image := .Params.og_image | default "social-media-banner.png" }}
+    {{ if hasPrefix $image "gallery/generated/" }}
+      {{ $image = printf "%s?v=%v" $image site.Params.galleryversion }}
+    {{ end }}
+    {{ with $image -}}
     <meta property="og:image" content="{{ $base }}{{ . }}" />
     <meta property="twitter:image" content="{{ $base }}{{ . }}" />
     {{- end }}
@@ -57,7 +61,7 @@
     {{ end }}
 
     {{ range hugo.Data.data }}
-      <link rel="preload" fetchpriority="low" as="image" href="/gallery/generated/halfres/{{.src}}.webp" type="image/webp" />
+      <link rel="preload" fetchpriority="low" as="image" href="/gallery/generated/halfres/{{.src}}.webp?v={{ site.Params.galleryversion }}" type="image/webp" />
     {{ end }}
 
     <title>
