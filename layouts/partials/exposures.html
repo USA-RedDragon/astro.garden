@@ -1,0 +1,44 @@
+{{- $names := dict "luminance" "Luminance" "red" "Red" "green" "Green" "blue" "Blue" "ha" "Hα" "oiii" "O III" "sii" "S II" -}}
+{{- $rows := slice -}}
+{{- $frames := 0 -}}
+{{- $total := 0 -}}
+{{- range .filters -}}
+  {{- $count := int (index $.frames .) -}}
+  {{- $seconds := index ($.totalIntegrationSeconds | default dict) . -}}
+  {{- if not $seconds -}}
+    {{- $seconds = mul $count (index $.integrationSeconds .) -}}
+  {{- end -}}
+  {{- $seconds = int (math.Round $seconds) -}}
+  {{- if or (le $count 0) (le $seconds 0) -}}
+    {{- errorf "Invalid exposure data for %s: %s" $.src . -}}
+  {{- end -}}
+  {{- $frames = add $frames $count -}}
+  {{- $total = add $total $seconds -}}
+  {{- $average := lang.FormatNumber 1 (div (float $seconds) $count) -}}
+  {{- $rows = $rows | append (dict "key" . "name" (index $names . | default .) "count" $count "seconds" $seconds "average" (strings.TrimSuffix ".0" $average) "duration" (partial "duration.html" $seconds)) -}}
+{{- end -}}
+{{- $duration := partial "duration.html" $total -}}
+<section class="capture" aria-label="Integration by filter">
+  <div class="capture-total"><strong>{{ $duration }} <span>integration</span></strong> <span>{{ lang.FormatNumber 0 $frames }} frames</span></div>
+  <div class="capture-bar" aria-hidden="true">
+    {{ range $rows }}<span class="filter-{{ .key }}" style="flex: {{ .seconds }}"></span>{{ end }}
+  </div>
+  <div class="capture-filters">
+    {{ range $rows }}<span class="filter-{{ .key }}">{{ .name }} <b>{{ .duration }}</b></span>{{ end }}
+  </div>
+  <details>
+    <summary>Exposure details</summary>
+    <table aria-label="Exposure details by filter">
+      <thead><tr><th>Filter</th><th>Frames</th><th>Avg. exposure</th><th>Integration</th></tr></thead>
+      <tbody>
+        {{ range $rows }}
+          <tr>
+            <th scope="row" class="filter-{{ .key }}">{{ .name }}</th>
+            <td>{{ lang.FormatNumber 0 .count }}</td><td>{{ .average }} s</td><td>{{ .duration }}</td>
+          </tr>
+        {{ end }}
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td>{{ lang.FormatNumber 0 $frames }}</td><td></td><td>{{ $duration }}</td></tr></tfoot>
+    </table>
+  </details>
+</section>

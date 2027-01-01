@@ -2,6 +2,9 @@
 {{ $src := .Get 1 }}
 {{ $annotated := eq (.Get 2) "True" }}
 {{ $wip := eq (.Get 3) "True" }}
+{{ range where hugo.Data.data "src" $src }}
+    {{ if .filters }}{{ partial "exposures.html" . }}{{ end }}
+{{ end }}
 <a href="/gallery/generated/fullres/{{ $src }}.png?v={{ site.Params.galleryversion }}">
     <div class="gallery_img_container">
         <img src="/gallery/generated/halfres/{{ $src }}.webp?v={{ site.Params.galleryversion }}" class="base" alt="{{ $title }}" />

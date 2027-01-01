@@ -28,3 +28,5 @@ jobs:
 
     - name: Build
       run: ./build.sh
+    - name: Verify gallery exposures
+      run: python -m unittest test_gallery

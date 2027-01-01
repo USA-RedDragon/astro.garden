@@ -260,6 +260,101 @@ p
   height: auto !important;
 }
 
+.capture {
+  max-width: 920px;
+  margin: 0 auto 8px;
+  color: #c3cbd7;
+  background: rgba(6, 10, 23, .68);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  --filter: #dce2ec;
+}
+
+.filter-red { --filter: #f68173; }
+.filter-green { --filter: #59c78c; }
+.filter-blue { --filter: #79a9f9; }
+.filter-ha { --filter: #ed72aa; }
+.filter-oiii { --filter: #70dbe2; }
+.filter-sii { --filter: #efac62; }
+
+.capture-total, .capture-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+}
+
+.capture strong, .capture b, .capture td:last-child { color: #eef2f6; }
+.capture strong span, .capture th { font-weight: normal; }
+.capture-filters { font-size: 15px; }
+.capture-filters span, .capture td { white-space: nowrap; }
+
+.capture-bar {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  margin: 10px auto 12px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.capture-bar span { background: var(--filter); }
+.capture-filters span::before, .capture tbody th::before {
+  content: '';
+  display: inline-block;
+  width: .58em;
+  height: .58em;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--filter);
+}
+
+.capture details { max-width: 790px; margin: auto; }
+.capture summary {
+  cursor: pointer;
+  padding: 11px 0;
+  color: #42b983;
+  font-weight: bold;
+}
+
+.capture table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  background: rgba(6, 10, 23, .92);
+  font-size: 15px;
+}
+
+.capture td, .capture th {
+  padding: 9px 8px;
+  border-bottom: 1px solid #293448;
+}
+
+.capture th:first-child { text-align: left; }
+.capture thead { color: #adb9c9; font-size: 14px; }
+.capture tfoot :is(td, th) { font-weight: bold; border: none; }
+
+@media (max-width: 900px) {
+  #app:has(.gallery_img_container) .header {
+    .row { flex-wrap: wrap; justify-content: center; width: 100%; }
+    img { width: 46px; height: 46px; }
+    h1 { font-size: 24px; margin: 10px 0; }
+    #nav { margin: 0 0 10px; width: 100%; }
+    #nav h2 {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 12px;
+      font-size: 14px;
+      margin: 0;
+    }
+    #nav a { margin: 0; }
+  }
+  .capture-total { gap: 2px 12px; font-size: 15px; }
+  .capture-filters { gap: 6px 14px; font-size: 14px; }
+  .capture td, .capture th { padding: 10px 2px; font-size: 13px; }
+}
+
 .gallery_img_container,
 .live_img_container {
   position: relative;
